@@ -423,6 +423,10 @@ input[type="search"] { min-width: 240px; }
 .library-item p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
 .library-item .tags { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
 .library-item .tags span { background: var(--bg); color: var(--muted); border-radius: 6px; padding: 1px 7px; font-size: 11px; }
+.library-item .tags .level-tag { font-weight: 600; }
+.library-item .tags .level-高考 { background: #e0f2fe; color: #0369a1; }
+.library-item .tags .level-四级 { background: #dcfce7; color: #15803d; }
+.library-item .tags .level-六级 { background: #fef3c7; color: #b45309; }
 .star-btn { border: 0; background: transparent; cursor: pointer; font-size: 16px; color: #cbd5e1; line-height: 1; }
 .star-btn.on { color: #d97706; }
 
