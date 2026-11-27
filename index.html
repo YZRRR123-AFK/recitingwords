@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>单词卡 · 高效背单词</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <div class="brand-mark">W</div>
+      <div>
+        <h1>单词卡</h1>
+        <p>用间隔重复，把单词记得更牢</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="study">学习卡片</button>
+      <button class="tab" data-view="quiz">单词测验</button>
+      <button class="tab" data-view="review">艾宾浩斯复习</button>
+      <button class="tab" data-view="progress">学习进度</button>
+      <button class="tab" data-view="library">词库浏览</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="view-study" class="view active">
+    <div class="view-head">
+      <div>
+        <h2>学习卡片</h2>
+        <p class="sub">先看英文回想中文，再翻面核对；助记提示帮你加深印象。</p>
+      </div>
+      <div class="head-stat" id="studyCounter">—</div>
+    </div>
+
+    <div class="study-layout">
+      <div>
+        <div class="filters">
+          <div class="segmented" id="deckFilter">
+            <button class="active" data-deck="new">未学习</button>
+            <button data-deck="due">今日复习</button>
+            <button data-deck="star">生词本</button>
+            <button data-deck="all">全部单词</button>
+          </div>
+          <select id="tagFilter" aria-label="按主题筛选">
+            <option value="">全部主题</option>
+          </select>
+        </div>
+
+        <div class="flashcard" id="flashcard" tabindex="0">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <div class="card-kicker">单词 <span class="badge badge-soft" id="frontLevel">未学习</span></div>
+              <div class="word" id="frontWord">—</div>
+              <div class="phonetic" id="frontPhonetic"></div>
+              <div class="front-pos" id="frontPos"></div>
+              <button class="speak-btn" id="btnSpeak" type="button">
+                <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" fill="currentColor"/></svg>
+                朗读发音
+              </button>
+              <div class="flip-hint">点击卡片翻面 · 空格键也可以翻面</div>
+            </div>
+            <div class="card-face card-back">
+              <div class="back-head">
+                <div class="back-title">
+                  <span class="back-word" id="backWord">—</span>
+                  <span class="word-pos" id="backPos"></span>
+                </div>
+                <span class="badge badge-accent" id="mnemonicType">词根</span>
+              </div>
+              <div class="back-meaning" id="backMeaning"></div>
+              <div class="example-box">
+                <p class="en" id="backExample"></p>
+                <p class="zh" id="backExampleZh"></p>
+              </div>
+              <div class="mnemonic-box">
+                <div class="mnemonic-label">助记提示</div>
+                <p id="backMnemonic"></p>
+              </div>
+              <div class="flip-hint">再次点击卡片翻回正面</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn btn-ghost" id="btnAgain" type="button">再看一次</button>
+          <button class="btn btn-secondary" id="btnFlip" type="button">翻面查看</button>
+          <button class="btn btn-primary" id="btnKnown" type="button">我认识了</button>
+        </div>
+        <p class="hint-line">快捷键：空格翻面 · ← 再看一次 · → 我认识了</p>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel">
+          <h3>本轮提示</h3>
+          <p class="muted" id="studyTip">选择一个卡片组开始学习。</p>
+          <div class="mini-stat" id="studyMini"></div>
+        </div>
+        <div class="panel">
+          <h3>复习间隔</h3>
+          <p class="muted">答对后按艾宾浩斯曲线逐步拉长间隔；答错则回到 10 分钟后重新复习。</p>
+          <div class="interval-list" id="intervalList"></div>
+        </div>
+        <div class="panel">
+          <h3>数据说明</h3>
+          <p class="muted">学习记录保存在本机浏览器中，无需登录。换浏览器或清除数据后记录会重置。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-quiz" class="view">
+    <div class="view-head">
+      <div>
+        <h2>单词测验</h2>
+        <p class="sub">选择题与拼写题随机出题，作答后自动记入复习计划。</p>
+      </div>
+      <div class="head-stat" id="quizStat">—</div>
+    </div>
+
+    <div class="panel quiz-setup">
+      <div class="segmented" id="quizMode">
+        <button class="active" data-mode="choice">选择题</button>
+        <button data-mode="spell">拼写题</button>
+        <button data-mode="mixed">混合模式</button>
+      </div>
+      <label class="inline-label">题量
+        <select id="quizCount">
+          <option value="5">5 题</option>
+          <option value="10" selected>10 题</option>
+          <option value="15">15 题</option>
+        </select>
+      </label>
+      <button class="btn btn-primary" id="btnStartQuiz" type="button">开始测验</button>
+    </div>
+
+    <div id="quizArea" class="panel quiz-area hidden">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback hidden" id="quizFeedback"></div>
+      <div class="quiz-actions">
+        <button class="btn btn-primary" id="btnSubmitAnswer" type="button">提交答案</button>
+        <button class="btn btn-secondary hidden" id="btnNextQuestion" type="button">下一题</button>
+      </div>
+    </div>
+
+    <div id="quizResult" class="panel result-card hidden"></div>
+  </section>
+
+  <section id="view-review" class="view">
+    <div class="view-head">
+      <div>
+        <h2>艾宾浩斯复习</h2>
+        <p class="sub">到期单词集中在这里，按记忆曲线安排下一次复习时间。</p>
+      </div>
+      <div class="head-stat" id="reviewStat">—</div>
+    </div>
+
+    <div class="review-grid">
+      <div class="panel">
+        <div class="panel-title-row">
+          <h3>今日待复习</h3>
+          <button class="btn btn-ghost btn-sm" id="btnRefreshReview" type="button">刷新</button>
+        </div>
+        <div id="dueList" class="word-list"></div>
+      </div>
+      <div class="panel">
+        <h3>复习规则</h3>
+        <p class="muted">每答对一次进入下一档间隔，答错回到第一档（10 分钟）并自动加入生词本。</p>
+        <div class="interval-list" id="reviewIntervals"></div>
+        <div class="rule-note">
+          <strong>为什么要间隔重复？</strong>
+          <p class="muted">遗忘在学习后最快，随后逐渐变慢。在快要忘记时复习，能把短期记忆转成长期记忆，比一次性反复背更高效。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-progress" class="view">
+    <div class="view-head">
+      <div>
+        <h2>学习进度</h2>
+        <p class="sub">统计数据基于本机保存的学习记录，随时可以查看自己的积累。</p>
+      </div>
+    </div>
+    <div class="stats-grid" id="statCards"></div>
+    <div class="panel">
+      <h3>掌握度分布</h3>
+      <div id="levelBars" class="level-bars"></div>
+    </div>
+    <div class="panel">
+      <h3>学习建议</h3>
+      <p class="muted" id="advice"></p>
+    </div>
+  </section>
+
+  <section id="view-library" class="view">
+    <div class="view-head">
+      <div>
+        <h2>词库浏览</h2>
+        <p class="sub" id="libraryIntro">支持搜索与主题筛选，点击单词可直接进入学习卡片。</p>
+      </div>
+      <div class="head-stat" id="libraryCount">—</div>
+    </div>
+    <div class="library-tools">
+      <input type="search" id="searchInput" placeholder="搜索单词、释义或例句" aria-label="搜索单词">
+      <select id="libraryTag" aria-label="按主题筛选">
+        <option value="">全部主题</option>
+      </select>
+    </div>
+    <div id="libraryList" class="library-list"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>单词卡 · 让每一次复习都更有记忆点</span>
+    <span>学习记录仅保存在本机 · 无需注册登录</span>
+  </div>
+</footer>
+
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
