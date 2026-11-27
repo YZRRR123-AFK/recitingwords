@@ -1,6 +1,6 @@
 /**
  * 单词卡词库
- * 301 个四级高频词，含释义、例句与助记提示。
+ * 301 个词（高考 / 四级 / 六级三级分类），含释义、例句与助记提示。
  *
  * 字段说明：
  *   id          唯一编号
@@ -974,6 +974,40 @@ EXTRA_RAW.forEach(function (r, i) {
   };
   if (r[9]) item.senses = r[9];
   WORDS.push(item);
+});
+
+// 词库分级：按难度把单词划分为高考 / 四级 / 六级，其余归入四级。
+const GAOKAO_WORDS = [
+  "ability", "accept", "achieve", "actual", "adjust", "adult", "advance", "advantage", "affect", "agriculture",
+  "alarm", "amount", "ancient", "announce", "annual", "apply", "argue", "arrange", "article", "aspect",
+  "attempt", "attend", "attitude", "attract", "average", "avoid", "aware", "balance", "basic", "behave",
+  "belief", "belong", "benefit", "budget", "calculate", "cancel", "career", "casual", "category", "celebrate",
+  "century", "certain", "claim", "climate", "collect", "combine", "comfort", "comment", "communicate", "community",
+  "compare", "compete", "complain", "conclude", "conduct", "confirm", "connect", "consider", "consist", "construct",
+  "consult", "contact", "contain", "continue", "control", "course", "cover", "create", "culture", "curious",
+  "current", "decide", "declare", "define", "deliver", "demand", "deny", "depend", "describe", "design",
+  "desire", "destroy", "detail", "develop", "direct", "discover", "discuss", "disease", "display", "divide",
+  "document", "doubt", "eager", "economy", "educate", "effect", "effort", "election", "emotion", "employ",
+  "enable", "energy", "engage", "engine", "enter", "entire", "environment", "equal", "error", "escape",
+  "establish", "event", "exchange", "excite", "exercise", "expand", "expect", "experience", "explain", "express", "extend"
+];
+const CET6_WORDS = [
+  "abandon", "absorb", "accomplish", "accurate", "acquire", "adequate", "adopt", "advocate", "alternative", "ambition",
+  "analyze", "appreciate", "appropriate", "assess", "campaign", "capable", "challenge", "concentrate", "confident", "contribute",
+  "convince", "decline", "demonstrate", "efficient", "eliminate", "emphasize", "enhance", "ensure", "essential", "evidence",
+  "exhibit", "explore", "focus", "generate", "identify", "maintain", "negotiate", "opportunity", "participate", "reduce",
+  "significant", "sufficient", "tackle", "ultimate", "willing", "absence", "absolute", "academic", "accompany", "accuse",
+  "acknowledge", "apparent", "appoint", "associate", "assume", "assure", "barrier", "beneficial", "boast", "bond",
+  "boost", "burden", "candidate", "capacity", "cease", "characteristic", "chemical", "circumstance", "citizen", "civil",
+  "classify", "client", "collapse", "colleague", "commercial", "commit", "committee", "complex", "component", "compose",
+  "comprehensive", "compromise", "conflict", "confuse", "contract", "contrast", "convey", "cooperate", "cope", "corporate",
+  "correspond", "council", "credit", "crisis", "critical", "deadline", "debate", "decade", "definite", "deposit",
+  "deserve", "detect", "dimension", "diminish"
+];
+WORDS.forEach(function (w) {
+  if (GAOKAO_WORDS.indexOf(w.word) !== -1) w.level = "高考";
+  else if (CET6_WORDS.indexOf(w.word) !== -1) w.level = "六级";
+  else w.level = "四级";
 });
 
 if (typeof window !== "undefined") {
