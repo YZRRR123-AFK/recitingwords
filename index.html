@@ -50,6 +50,12 @@
           <select id="tagFilter" aria-label="按主题筛选">
             <option value="">全部主题</option>
           </select>
+          <select id="levelFilter" aria-label="按等级筛选">
+            <option value="">全部等级</option>
+            <option value="高考">高考</option>
+            <option value="四级">四级</option>
+            <option value="六级">六级</option>
+          </select>
         </div>
 
         <div class="flashcard" id="flashcard" tabindex="0">
@@ -204,7 +210,7 @@
     <div class="view-head">
       <div>
         <h2>词库浏览</h2>
-        <p class="sub" id="libraryIntro">支持搜索与主题筛选，点击单词可直接进入学习卡片。</p>
+        <p class="sub" id="libraryIntro">支持按高考 / 四级 / 六级分类、搜索与主题筛选，点击单词可直接进入学习卡片。</p>
       </div>
       <div class="head-stat" id="libraryCount">—</div>
     </div>
@@ -212,6 +218,12 @@
       <input type="search" id="searchInput" placeholder="搜索单词、释义或例句" aria-label="搜索单词">
       <select id="libraryTag" aria-label="按主题筛选">
         <option value="">全部主题</option>
+      </select>
+      <select id="libraryLevel" aria-label="按等级筛选">
+        <option value="">全部等级</option>
+        <option value="高考">高考</option>
+        <option value="四级">四级</option>
+        <option value="六级">六级</option>
       </select>
     </div>
     <div id="libraryList" class="library-list"></div>
