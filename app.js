@@ -39,6 +39,7 @@
     view: "study",
     deck: "new",
     tag: "",
+    level: "",
     studyIds: [],
     studyIndex: 0,
     quizMode: "choice",
@@ -143,6 +144,7 @@
     return words.filter(function (w) {
       const rec = getRecord(w.id);
       if (ui.tag && w.tags.indexOf(ui.tag) === -1) return false;
+      if (ui.level && w.level !== ui.level) return false;
       if (ui.deck === "new") return rec.level < 0;
       if (ui.deck === "due") return isDue(rec);
       if (ui.deck === "star") return rec.starred;
@@ -189,7 +191,7 @@
     $("frontLevel").textContent = rec.level < 0 ? "未学习" : "下次 " + LEVEL_NAMES[rec.level + 1];
     const senses = sensesOf(w);
     const posList = senses.map(function (s) { return s.pos; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(" / ");
-    $("frontPos").textContent = posList;
+    $("frontPos").textContent = w.level + (posList ? " · " + posList : "");
     $("backWord").textContent = w.word;
     $("backPos").textContent = posList;
     $("backMeaning").innerHTML = senses.map(function (s) {
@@ -431,7 +433,7 @@
     });
     const acc = totalReviews ? Math.round(correct / totalReviews * 100) : 0;
     const cards = [
-      { label: "词库总量", value: words.length, foot: "四级高频词" },
+      { label: "词库总量", value: words.length, foot: "高考 / 四级 / 六级" },
       { label: "已学习", value: learned, foot: "还有 " + (words.length - learned) + " 个未学" },
       { label: "今日待复习", value: due, foot: "到期单词" },
       { label: "生词本", value: starred, foot: "答错自动加入" },
@@ -459,10 +461,12 @@
   function renderLibrary() {
     const q = ($("searchInput").value || "").trim().toLowerCase();
     const tag = $("libraryTag").value;
+    const level = $("libraryLevel") ? $("libraryLevel").value : "";
     const list = words.filter(function (w) {
       if (tag && w.tags.indexOf(tag) === -1) return false;
+      if (level && w.level !== level) return false;
       if (!q) return true;
-      const hay = (w.word + " " + w.meaning + " " + w.example + " " + w.exampleZh + " " + w.mnemonic).toLowerCase();
+      const hay = (w.word + " " + w.meaning + " " + w.example + " " + w.exampleZh + " " + w.mnemonic + " " + w.level).toLowerCase();
       return hay.indexOf(q) !== -1;
     });
     $("libraryCount").textContent = list.length + " / " + words.length + " 个单词";
@@ -477,7 +481,7 @@
         '<div class="top"><div><strong>' + esc(w.word) + '</strong><span class="phonetic-small">' + esc(w.phonetic) + "</span></div>" +
         '<button class="star-btn ' + (rec.starred ? "on" : "") + '" type="button" data-star="' + w.id + '" title="收藏 / 取消收藏">' + (rec.starred ? "★" : "☆") + "</button></div>" +
         "<p>" + esc(w.meaning) + "</p>" +
-        '<div class="tags"><span>' + status + "</span>" + w.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div></div>";
+        '<div class="tags"><span class="level-tag level-' + esc(w.level) + '">' + esc(w.level) + '</span><span>' + status + "</span>" + w.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div></div>";
     }).join("");
   }
 
@@ -559,7 +563,12 @@
       ui.tag = this.value;
       renderStudy();
     });
+    if ($("levelFilter")) $("levelFilter").addEventListener("change", function () {
+      ui.level = this.value;
+      renderStudy();
+    });
     $("libraryTag").addEventListener("change", renderLibrary);
+    if ($("libraryLevel")) $("libraryLevel").addEventListener("change", renderLibrary);
     $("searchInput").addEventListener("input", renderLibrary);
 
     $("flashcard").addEventListener("click", function (e) {
@@ -646,7 +655,7 @@
   }
 
   function init() {
-    $("libraryIntro").textContent = "共 " + words.length + " 个高频词，支持搜索与主题筛选，点击单词可直接进入学习卡片。";
+    $("libraryIntro").textContent = "共 " + words.length + " 个词（高考 / 四级 / 六级），支持等级、主题与关键词筛选，点击单词可直接进入学习卡片。";
     fillTags();
     const labels = LEVEL_NAMES.slice(1);
     $("intervalList").innerHTML = labels.map(function (l) { return "<span>" + l + "</span>"; }).join("");
